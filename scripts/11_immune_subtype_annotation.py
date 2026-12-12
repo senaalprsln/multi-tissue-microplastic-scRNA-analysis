@@ -143,7 +143,3 @@ plt.show()
 adata_immune.write(
     "processed/immune_subtype_annotation.h5ad"
 )
-        
-adata_immune.write(
-    "processed/immune_subtype_annotation.h5ad"
-)
