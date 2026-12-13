@@ -1,19 +1,4 @@
 # -*- coding: utf-8 -*-
-# ============================================================
-# 17. CELL-CELL COMMUNICATION (LIANA), micro vs control
-#
-# This is the analysis script as it was run (same logic, same parameters);
-# only comments and layout were tidied for the repository.
-#
-# Input : processed/{lung,kidney,vessel}_qc.h5ad   (QC-filtered datasets, raw counts in layers["counts"])
-#         processed/immune_cells_condition.h5ad    (= adata_immune_final.h5ad; fine labels in `immune_celltype`)
-# Output: liana_all_results.csv.gz, liana_condition_comparison.csv,
-#         liana_condition_comparison_filtered.csv, liana_macrophage_counts.png
-#
-# Note: PCA / neighbours / Leiden are re-computed here on all cells (no seed is
-# fixed), so counts can shift by a few interactions between runs. The numbers in
-# the manuscript come from a single saved run.
-# ============================================================
 import gc
 import numpy as np
 import pandas as pd
