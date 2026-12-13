@@ -10,8 +10,8 @@ from pydeseq2.ds import DeseqStats
 # ---- settings ------------------------------------------------------------
 # Repository layout: input in processed/. If you work from a single folder, set
 # WORKDIR to that folder and INPUT to "adata_immune_final.h5ad" (same object).
-WORKDIR = r"C:\Users\senaa\OneDrive\Masaüstü"
-INPUT = "adata_immune_final.h5ad"
+WORKDIR = None
+INPUT = "processed/immune_cells_condition.h5ad"
 # --------------------------------------------------------------------------
 if WORKDIR:
     os.chdir(WORKDIR)
