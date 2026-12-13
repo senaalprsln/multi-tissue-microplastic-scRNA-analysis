@@ -1,14 +1,3 @@
-# 14_enrichment_gene_lists.py
-# Writes the macrophage gene lists used for g:Profiler (https://biit.cs.ut.ee/gprofiler/gost):
-# up- and down-regulated genes for the shared, pooled (kidney + lung) and kidney-only sets,
-# plus the background list (all genes tested in both models).
-#
-# g:Profiler settings used: organism Mus musculus, sources GO:BP and KEGG, multiple-testing
-# correction g:SCS (adjusted P < 0.05), custom statistical background = results/gene_lists/background.txt
-#
-# Input : results/deseq2_kidney_only_all.csv.gz, results/deseq2_kidney_lung_all.csv.gz
-# Output: results/gene_lists/*.txt  (one gene symbol per line)
-
 import os
 import pandas as pd
 
