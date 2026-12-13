@@ -1,9 +1,3 @@
-# 15_tf_activity_ambient.py
-# Macrophages: (A) ambient RNA check, (B) TF activity inference (decoupler, ULM)
-# Input : processed/immune_cells_condition.h5ad, results/deseq2_kidney_only_all.csv.gz,
-#         results/deseq2_kidney_lung_all.csv.gz
-# Output: results/tf_activity_*.csv, results/tf_activity_macrophage.png
-
 import numpy as np
 import pandas as pd
 import scanpy as sc
@@ -14,7 +8,7 @@ import decoupler as dc
 CT = "Myeloid_Macrophages"
 
 # ------------------------------------------------------------
-# 0. DESeq2 tabloları
+# 0. DESeq2 tablesı
 # ------------------------------------------------------------
 import os
 os.makedirs("results", exist_ok=True)
@@ -93,17 +87,17 @@ lfc = {"kidney_only": ko.set_index("gene")["log2FoldChange"],
        "kidney_lung": kl.set_index("gene")["log2FoldChange"]}
 
 print("\n=== B. TF activity (CollecTRI, ULM) ===")
-tablolar = {}
+tables = {}
 for k in est.index:
     r = est.loc[k].sort_values(key=abs, ascending=False).head(20)
-    t = pd.DataFrame({"skor": r, "p": pv.loc[k, r.index],
+    t = pd.DataFrame({"score": r, "p": pv.loc[k, r.index],
                       "TF_geni_log2FC": [lfc[k].get(x.capitalize(), np.nan) for x in r.index]})
-    tablolar[k] = t
+    tables[k] = t
     print(f"\n--- {k} ---")
     print(t.round(3))
     t.to_csv(f"results/tf_activity_{k}.csv")
 
-# Opsiyonel: DoRothEA ile sağlamlık kontrolü
+# Optional: DoRothEA robustness check
 try:
     try:
         net_doro = dc.op.dorothea(organism="human", levels=["A", "B", "C"])
