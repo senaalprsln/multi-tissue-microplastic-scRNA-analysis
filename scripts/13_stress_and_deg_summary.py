@@ -1,22 +1,3 @@
-# 13_pseudobulk_deseq2.py
-# Pseudobulk differential expression (PyDESeq2), micro vs control, per immune cell type.
-#
-# Two models are fitted for every cell type:
-#   (i)  kidney-only : design ~ condition, real biological replicates
-#                      (Ctrl_1/2 vs L_5um_1/2)
-#   (ii) pooled      : kidney + lung (+ vessel, which drops out for lack of cells),
-#                      design ~ tissue + condition. Kidney keeps its biological
-#                      replicates; each lung/vessel group is one pseudo-sample
-#                      (lung_Control, lung_Micro, vessel_Control, vessel_Micro).
-#
-# Filters: a sample-cell-type combination needs >= 10 cells; genes need >= 10 total
-# counts across the retained samples. Significance: adjusted P < 0.05 (no LFC cut-off).
-#
-# Input : processed/immune_cells_condition.h5ad  (raw counts in layers["counts"])
-# Output: results/deseq2_kidney_only_all.csv.gz
-#         results/deseq2_kidney_lung_all.csv.gz
-#         results/macrophage_log2fc_correlation.png
-
 import os
 import numpy as np
 import pandas as pd
@@ -26,11 +7,19 @@ from scipy.stats import spearmanr, pearsonr
 from pydeseq2.dds import DeseqDataSet
 from pydeseq2.ds import DeseqStats
 
+# ---- settings ------------------------------------------------------------
+# Repository layout: input in processed/. If you work from a single folder, set
+# WORKDIR to that folder and INPUT to "adata_immune_final.h5ad" (same object).
+WORKDIR = r"C:\Users\senaa\OneDrive\Masaüstü"
+INPUT = "adata_immune_final.h5ad"
+# --------------------------------------------------------------------------
+if WORKDIR:
+    os.chdir(WORKDIR)
 os.makedirs("results", exist_ok=True)
 
 MIN_CELLS = 10        # minimum cells per sample-cell-type pseudobulk
 MIN_COUNTS = 10       # minimum total counts per gene
-adata_immune = sc.read_h5ad("processed/immune_cells_condition.h5ad")
+adata_immune = sc.read_h5ad(INPUT)
 
 # Only control and micro are analysed (nano is excluded from all downstream analyses)
 adata_immune = adata_immune[adata_immune.obs["condition_simple"].isin(["control", "micro"])].copy()
