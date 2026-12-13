@@ -1,16 +1,5 @@
 # -*- coding: utf-8 -*-
 """
-Wilcoxon (cell-level) vs pseudobulk DESeq2 comparison, Myeloid_Macrophages, micro vs control.
-
-Inputs (same single saved scVI run):
-  processed/immune_cells_condition.h5ad  (obs: immune_celltype, tissue, condition_simple; raw counts in layers["counts"])
-  gene lists from 14_enrichment_gene_lists.py (results/gene_lists/, one gene per line):
-    pooled_up.txt, pooled_down.txt           -> pooled (kidney + lung) DESeq2 significant genes
-    kidney_only_up.txt, kidney_only_down.txt -> kidney-only DESeq2 significant genes
-    background.txt                           -> genes tested in DESeq2
-Outputs (results/wilcoxon_vs_deseq2/):
-  wilcoxon_macrophage_all.csv, comparison_summary.csv, wilcoxon_only_genes.csv, overlap.png
-"""
 import os
 import numpy as np
 import pandas as pd
