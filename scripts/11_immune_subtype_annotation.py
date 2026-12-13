@@ -9,12 +9,18 @@ import pandas as pd
 import matplotlib.pyplot as plt
 import os
 
+# ---- settings ------------------------------------------------------------
+# Repository layout: input in processed/. If you work from a single folder, set
+# WORKDIR to that folder and INPUT to "adata_immune_final.h5ad" (same object).
+WORKDIR = None
+INPUT = "processed/immune_cells_condition.h5ad"
+# --------------------------------------------------------------------------
+if WORKDIR:
+    os.chdir(WORKDIR)
 os.makedirs("results", exist_ok=True)
 os.makedirs("processed", exist_ok=True)
 
-adata_immune = sc.read_h5ad(
-    "processed/immune_cells_condition.h5ad"
-)
+adata_immune = sc.read_h5ad(INPUT)
 
 subtype_marker_dict = {
     "T_Cells": {
@@ -103,16 +109,19 @@ for ct in target_cell_types:
         subtype_labels.append(sub_adata.obs[f"{ct}_subtype"].astype(str).rename("immune_subtype"))
         
         
-        plt.figure(figsize=(18, 5))
-        sc.pl.umap(
+        fig = sc.pl.umap(
             sub_adata,
             color=[leiden_key, f"{ct}_subtype", "tissue"],
             frameon=False,
             ncols=3,
             size=35,
-            show=True,
+            show=False,
+            return_fig=True,
             title=[f"{ct} Leiden clusters", f"{ct} subtype", "Tissue"]
         )
+        fig.set_size_inches(18, 5)
+        fig.savefig(f"results/{ct}_subtypes_umap.png", dpi=300, bbox_inches="tight")
+        plt.show()
     else:
         print(f"No valid marker gene match found for {ct}.")
         
